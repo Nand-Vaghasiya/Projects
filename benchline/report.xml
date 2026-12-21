@@ -1,0 +1,42 @@
+<odoo>
+  <template id="my_repairs" name="My repair history">
+    <t t-call="portal.portal_layout">
+      <h2>Repair history</h2>
+      <p t-if="not rows">No repairs found for this contact.</p>
+      <div t-foreach="rows" t-as="item" class="border-bottom py-3">
+        <strong t-out="item['reference']"/> · <span t-out="item['product']"/>
+        <div><span t-out="item['status']"/> · Updated <span t-out="item['updated']"/></div>
+        <p t-out="item['result']"/>
+      </div>
+    </t>
+  </template>
+  <record id="print_report" model="ir.actions.report">
+    <field name="name">Service summary</field><field name="model">repair.order</field>
+    <field name="report_type">qweb-pdf</field><field name="report_name">benchline.service_summary</field>
+    <field name="binding_model_id" ref="repair.model_repair_order"/>
+  </record>
+  <template id="service_summary">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h2>Service summary · <span t-field="o.name"/></h2>
+            <p><span t-field="o.partner_id"/> · <span t-field="o.product_id"/> · <span t-field="o.lot_id"/></p>
+            <p>Received <span t-field="o.create_date"/> · <span t-field="o.state"/></p>
+            <p>Warranty <strong t-out="'Covered' if o.under_warranty else 'Not applied'"/></p>
+            <h4>Parts</h4>
+            <table class="table"><tr t-foreach="o.move_ids" t-as="m">
+              <td><span t-field="m.product_id"/></td><td><span t-field="m.repair_line_type"/></td><td><span t-field="m.quantity"/></td>
+            </tr></table>
+            <div t-if="o.state == 'done'">
+              <h4>Resolution</h4><p t-field="o.resolution"/>
+              <p t-if="o.qc_function">Functional check passed</p>
+              <p t-if="o.qc_stress">Extended load test passed</p>
+              <span t-field="o.closed_at"/>
+            </div>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

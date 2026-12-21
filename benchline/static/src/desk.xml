@@ -1,0 +1,36 @@
+<templates xml:space="preserve">
+  <t t-name="benchline.Desk">
+    <div class="o_benchline h-100 overflow-auto p-4">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+        <div class="me-auto"><h1>Service desk</h1><span>Next 100 open repairs · ordered by deadline</span></div>
+        <input class="form-control w-auto" type="search" placeholder="Search technician, item or fault" t-model="state.query"/>
+        <button class="btn btn-secondary" t-on-click="reload">Refresh</button>
+        <button class="btn btn-primary" t-on-click="() => this.open(false)">New repair</button>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <button t-foreach="filters" t-as="tag" t-key="tag" class="btn" t-att-class="state.filter === tag ? 'btn-primary' : 'btn-light border'"
+                t-on-click="() => this.state.filter = tag">
+          <t t-esc="tag"/> · <t t-esc="state.data.filter(row => this.matches(row, tag)).length"/>
+        </button>
+      </div>
+      <div class="row g-3">
+        <section class="col-md-4" t-foreach="lanes" t-as="lane" t-key="lane">
+          <t t-set="items" t-value="rows.filter(row => row.step === lane)"/>
+          <h4 class="mb-3"><t t-esc="lane_value"/> · <t t-esc="items.length"/></h4>
+          <div t-if="!items.length" class="border rounded p-4 text-muted">No matching repairs</div>
+          <button t-foreach="items" t-as="item" t-key="item.id" t-on-click="() => this.open(item.id)"
+                  class="btn btn-light w-100 text-start mb-3 p-3 border rounded shadow-sm">
+            <div class="d-flex justify-content-between">
+              <strong t-esc="item.name"/>
+              <span t-att-class="item.minutes &lt; 0 ? 'text-danger' : 'text-success'" t-esc="time(item.minutes)"/>
+            </div>
+            <h4 class="my-2" t-esc="item.item"/>
+            <span t-esc="item.fault"/> <span t-if="item.repeat" class="badge text-bg-warning">Repeat</span>
+            <div t-esc="item.parts" class="text-muted"/>
+            <div class="border-top pt-2 mt-3"><t t-esc="item.owner"/> · <t t-esc="item.booked ? 'Booked' : 'Unbooked'"/></div>
+          </button>
+        </section>
+      </div>
+    </div>
+  </t>
+</templates>
