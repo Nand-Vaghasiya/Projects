@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryScope · PostgreSQL lab</title><link rel="stylesheet" href="/ui.css"></head>
+<body>
+<header><div class="brand"><i>◈</i> QueryScope</div><span>Workspace &nbsp; / &nbsp; Retail logistics</span><small id="status">Starting PostgreSQL…</small><button id="reset">Reset engine</button></header>
+<main><aside>
+<h4>SCHEMA EXPLORER</h4><div id="tables"></div>
+<h4>QUERY HISTORY</h4><div id="history"></div>
+</aside>
+<article>
+<nav><select id="examples" aria-label="Choose an example"></select><button id="save">Save SQL</button><button id="cancel" disabled>Stop</button><button id="run" disabled>▶ Run &nbsp; Ctrl ↵</button></nav>
+<div id="editor"></div>
+<div class="experiment"><label><input id="idx" type="checkbox"> Test index</label><code>orders (customer_id, ordered_at DESC)</code><button id="compare" disabled>Compare plans</button></div>
+<div class="results"><div id="tabs"><button data-view="rows">Results</button><button data-view="nodes">Query plan</button><button data-view="diff">Comparison</button><button data-view="schema">Relationships</button><button data-view="json">JSON</button><button id="export" disabled>↓ CSV</button></div>
+<div id="msg" role="status"></div><div id="content"></div></div>
+</article></main>
+<script type="module" src="/main.js"></script></body></html>
