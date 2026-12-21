@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch Lab • Nand Vaghasiya</title>
+<meta name="description" content="Compare minimum-cost dispatch with cheapest-first routing. Edit warehouse stock, demand and freight rates in a local simulation.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#cafa71"/><path d="M7 9h8l6 8h6M7 25h8l6-8M7 17h5" stroke="#19352f" stroke-width="3" fill="none"/></svg>Dispatch Lab</div><div class="by">Nand Vaghasiya</div><a href="#projects">Project files</a></div></header>
+<main class="wrap">
+<section class="intro"><div><p class="eyebrow">Distribution planning</p><h1>Where should stock go?</h1><p>Ship as many units as possible, then minimize freight cost. Try a disruption or edit the numbers below.</p></div>
+<div class="tabs" aria-label="Sample scenarios"><button data-id="0" aria-pressed="true">Balanced</button><button data-id="1">Short supply</button><button data-id="2">Lane closure</button></div></section>
+<section id="metrics" aria-live="polite"></section>
+<div class="columns">
+<section class="panel"><div class="bar"><h2>Warehouse inputs</h2><button class="plain" id="reset">Reset example</button></div>
+<p class="hint">Enter the cost per unit in ₹. Clear a rate to close a lane.</p>
+<div id="matrix"></div>
+<div class="caption"><span class="key"></span>Stock and demand in units</div>
+<p id="error" role="alert"></p>
+</section>
+<section class="panel"><div class="bar"><h2>Dispatch plan</h2><button id="export">Download CSV</button></div>
+<div class="bar hint"><span>Warehouse</span><span>Destination</span></div>
+<div id="chart"></div>
+<p class="caption">Line width shows units shipped. Figures show used stock and fulfilled demand.</p>
+</section>
+</div>
+<section class="panel plans"><div class="bar"><h2>Shipment detail</h2><span class="hint">Simulated data</span></div><div id="detail"></div><p id="decision"></p></section>
+<details><summary>How the optimizer works</summary><p>Each warehouse supplies a fixed number of units. Each destination accepts up to its demand. The solver finds the least expensive remaining path and can undo an earlier allocation through reverse edges. That flexibility can beat a rule that always takes the cheapest lane first.</p><p>All units are interchangeable. The plan ignores truck capacity, fixed fees, travel time and delivery priority. When supply is short, a cheaper destination may be filled first. Savings appear only when both methods ship the same number of units.</p></details>
+<section id="projects"><h2>Project files</h2><p>Three independent tools for warehouse operations. Only Dispatch Lab runs in the browser. The archive includes source code, run instructions and tests for all three.</p>
+<div class="projects"><article><b>Dispatch Lab</b><p>Compare allocations against an exhaustive search on small transport networks.</p><code>JavaScript · Node.js</code></article>
+<article><b>Stockbook</b><p>Reserve, release and ship inventory while handling concurrent orders and retries.</p><code>Python · FastAPI · SQLite</code></article>
+<article><b>Material Plan</b><p>Calculate component shortages and pack sizes with an Odoo add-on prototype.</p><code>Odoo ORM · Python · XML</code></article></div>
+<a class="download" href="https://github.com/Nand-Vaghasiya/Projects/tree/main/archive">Browse source on GitHub</a>
+<a class="github" href="https://github.com/Nand-Vaghasiya">GitHub profile</a></section>
+</main>
+<footer class="wrap">Nand Vaghasiya &nbsp; / &nbsp; All examples use synthetic data.</footer>
+<script type="module" src="app.mjs"></script></body></html>

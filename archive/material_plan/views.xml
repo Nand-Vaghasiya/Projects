@@ -1,0 +1,31 @@
+<odoo>
+  <record id="view_material_plan" model="ir.ui.view">
+    <field name="name">material.plan.form</field>
+    <field name="model">material.plan</field>
+    <field name="arch" type="xml">
+      <form string="Material Plan">
+        <header>
+          <button name="action_plan" type="object" string="Calculate requirements" class="oe_highlight"/>
+        </header>
+        <sheet>
+          <h1><field name="name"/></h1>
+          <p>Paste whole-unit CSV data. Include the header. This simulation creates no purchase orders.</p>
+          <group>
+            <group string="Stock and demand"><field name="items" nolabel="1" colspan="2"/></group>
+            <group string="Bill of materials"><field name="links" nolabel="1" colspan="2"/></group>
+          </group>
+          <group string="Requirements" invisible="not output">
+            <field name="horizon"/>
+            <field name="output" string="Plan (CSV)"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_material_plan" model="ir.actions.act_window">
+    <field name="name">Material Plan</field>
+    <field name="res_model">material.plan</field>
+    <field name="view_mode">form</field>
+  </record>
+  <menuitem id="menu_material_plan" name="Material Plan" action="action_material_plan" groups="base.group_user"/>
+</odoo>
