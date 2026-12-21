@@ -1,0 +1,77 @@
+*{box-sizing:border-box}
+body{margin:0;color:#132f32;background:#f3f6f5;font:14px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#103739;color:white}
+.bar,main{width:min(1192px,94%);margin:auto}
+.bar,.logo,nav,.row,.actions{display:flex;align-items:center;gap:10px}
+.bar{height:68px;gap:52px}
+.logo{font-size:21px;letter-spacing:-.6px}
+svg{color:#80edbb}
+.brand{margin-left:auto;font-size:13px;color:#b8d3d2}
+button,select,input{font:inherit;color:inherit;border-radius:7px;border:1px solid #d6dfdd;background:white;padding:9px 13px;min-width:0}
+button,select{cursor:pointer}
+button{font-weight:600}
+button:hover{background:#f0f6f3}
+nav button{background:none;border:0;color:#cadee0}
+nav button.on,nav button:hover{background:#295051;color:white}
+main{padding:30px 0}
+.row{justify-content:space-between}
+small{font-size:12px;color:#597071;letter-spacing:.55px;font-weight:600}
+h1,h2,h3,p{margin:0}
+h1{font-size:31px;font-weight:650;letter-spacing:-1px}
+h2{font-size:23px;letter-spacing:-.6px;overflow-wrap:anywhere;margin:9px 0 0}
+h3{font-size:16px;margin:20px 0 9px}
+.primary{background:#087258;border-color:#087258;color:white}
+.primary:hover{background:#005540}
+#stats,article,dialog{background:white;border:1px solid #dae3e0;border-radius:13px;box-shadow:0 2px 4px #12382a05;min-width:0}
+#stats,.sheet,.flow{display:grid;grid-template-columns:repeat(4,1fr)}
+#stats{margin:20px 0;padding:18px 0}
+#stats div{padding:0 24px;border-right:1px solid #e4ebea}
+#stats div:last-child{border:0}
+#stats span,.product,p,.sheet,.ticket{color:#536769}
+#stats b{display:block;font-size:25px;letter-spacing:-.5px}
+#stats small{font-weight:450;letter-spacing:0}
+#msg:not(:empty){color:#04654f;margin-bottom:12px}
+#desk:not([hidden]){display:grid;grid-template-columns:35% 1fr;gap:20px;align-items:start}
+article{overflow:hidden}
+.tools{padding:16px}
+input,select{width:100%}
+.tools select{width:42%}
+#queue{max-height:680px;overflow:auto}
+.ticket{display:block;border:0;border-top:1px solid #e2e9e7;border-radius:0;text-align:left;padding:14px 20px;width:100%;font-size:13px;font-weight:400}
+.ticket.selected{box-shadow:inset 4px 0 #06845e;background:#edf8f3}
+.ticket b,.ticket strong,.sheet b{color:#173433}
+.ticket b{display:block;margin:3px 0;font-size:16px;overflow-wrap:anywhere}
+.tag{background:#edf0f2;color:#4c5864;padding:4px 9px;font-size:12px;font-weight:600;border-radius:5px}
+.tag.open,.tag.paid{color:#066848;background:#dcf7e9}
+.tag.build,.tag.reserved{background:#e6edff;color:#28509c}
+.tag.warn{background:#fff1d8;color:#955409}
+.orange{color:#a45309}
+#detail,#other article,dialog{padding:24px 28px}
+.flow{gap:4px;margin:18px 0;color:#6a7a7c;font-size:12px;font-weight:600}
+.flow span{padding-top:7px;border-top:4px solid #e7eeeb}
+.flow .done{border-color:#079f74;color:#087258}
+.sheet{padding:16px;border-radius:8px;background:#f4f7f6;font-size:13px}
+.sheet b{display:block;font-size:18px;margin-top:4px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+th,td{padding:9px 11px;border-bottom:1px solid #e5edea;text-align:right}
+th{color:#516263;background:#f5f8f7;font-size:12px}
+td:first-child,th:first-child{text-align:left}
+p{font-size:13px;margin-top:10px}
+#detail .actions{margin-top:20px}
+#other article{margin-bottom:16px}
+#other h2{margin:0 0 14px}
+dialog{color:inherit;width:min(400px,94vw)}
+dialog::backdrop{background:#08282570}
+label{display:block;margin:18px 0}
+label input,label select{display:block;margin-top:6px}
+@media(max-width:820px){
+.brand{display:none}.bar{justify-content:space-between;gap:5px}
+#desk:not([hidden]){grid-template-columns:1fr}#queue{max-height:215px}
+#stats,.sheet{grid-template-columns:repeat(2,1fr);row-gap:14px}
+main>.row{align-items:flex-start;flex-direction:column}
+#detail,#other article{padding:17px}h2{font-size:19px}
+#stats div{padding:0 12px}#stats b{font-size:21px}nav{gap:0}
+nav button{padding:7px;font-size:13px}.logo{font-size:17px;gap:4px}
+.actions{flex-wrap:wrap}}
+@media(max-width:430px){.bar{height:auto;padding:10px 0;flex-wrap:wrap}.logo svg{display:none}main{padding:18px 0}.ticket{padding:12px}.tools{padding:10px}}

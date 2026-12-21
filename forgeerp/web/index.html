@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForgeERP · Operations</title><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,"></head>
+<body>
+<header><div class="bar">
+<strong class="logo"><svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 7 12 0l12 7-12 7zM0 11l12 7 12-7v5l-12 7-12-7z"/></svg>ForgeERP</strong>
+<nav><button class="on">Orders</button><button>Inventory</button><button>Journal</button></nav>
+<span class="brand">Surat Works &nbsp; / &nbsp; INR</span></div></header>
+<main>
+<div class="row"><div><small>LIGHTING &nbsp; / &nbsp; ASSEMBLY</small><h1 id="title">Order desk</h1></div>
+<div class="actions"><button id="refresh" aria-label="Refresh data">↻ &nbsp;Refresh</button><button id="new" class="primary">＋ &nbsp;New order</button></div></div>
+<section id="stats"></section>
+<div id="msg" role="status"></div>
+<div id="desk">
+<article><div class="row tools"><input type="search" placeholder="Search orders" aria-label="Search orders" id="search">
+<select id="filter" aria-label="Filter status"><option value="">All stages</option><option>open</option><option>reserved</option><option>shipped</option><option>paid</option><option>cancelled</option></select></div>
+<div id="queue"></div></article>
+<article id="detail"></article>
+</div>
+<div id="other" hidden></div>
+</main>
+<dialog id="create"><form id="form">
+<div class="row"><h2>New sales order</h2><button id="close" type="button" aria-label="Close">✕</button></div>
+<label>Customer<input required name="customer" maxlength="80" pattern=".*\S.*"></label>
+<label>Product<select id="product" name="sku"></select></label>
+<label>Quantity<input required name="units" type="number" min="1" max="10000" value="1"></label>
+<button class="primary">Create order</button></form></dialog>
+<script type="module" src="desk.js"></script></body></html>
